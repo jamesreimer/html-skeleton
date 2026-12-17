@@ -52,9 +52,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ## Run checks
 
 Repository tooling requires Node.js `>=24.22.1 <25` (including npm), enforced
-by `.npmrc` with `engine-strict=true`. CI tests exact Node 24.22.1 and Python 3.12;
-Use Python 3.12 or later for repository development tooling. Markdown checks use the same
-root npm installation and shell Node as the other validators.
+by `.npmrc` with `engine-strict=true`. CI uses Node 24.22.1 and Python 3.12.
+Use Python 3.12 or later for repository development tooling. Markdown checks
+use the same root npm installation and shell Node as the other validators.
 
 This narrows the previous Node 22/24 tooling range to patched Node 24 releases.
 Use Node 24.22.1 to reproduce CI; later Node 24 patches are accepted for developer
@@ -71,8 +71,9 @@ python3.12 -m venv .venv
 npm run validate
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe` for setup. Stage intended new files before
-validation so inherited Git-based checks see them. Setup installs pre-commit 4.7.0
+On Windows, create the environment with `py -3.12 -m venv .venv` and use
+`.venv\Scripts\python.exe` for setup. Stage intended new files before validation
+so inherited Git-based checks see them. Setup installs pre-commit 4.7.0
 from `requirements-dev.txt`. The launcher prefers the local virtual environment's
 runner, falling back to `pre-commit` on PATH without checking an exact version.
 The pre-commit configuration enforces a minimum of 4.7.0; use the pinned version

@@ -51,6 +51,7 @@ async function fixture(t) {
   const cwd = await mkdtemp(join(tmpdir(), 'html-skeleton-test-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   // Exercise actual configuration and staged new files in an isolated repository.
+  await mkdir(join(cwd, 'tools'));
   assert.equal(spawnSync('git', ['init', '-q', cwd]).status, 0);
   for (const file of [
     'package.json',
@@ -61,6 +62,8 @@ async function fixture(t) {
     'site',
     '.prettierignore',
     'scripts',
+    'tools/physical-link-target.mjs',
+    'tools/requested-file-identity.mjs',
   ]) {
     await cp(join(root, file), join(cwd, file), { recursive: true });
   }
@@ -162,6 +165,43 @@ test('website checker rejects missing fragments, assets, and CSS URLs offline', 
     'body { background: url("missing.png"); }',
   );
   run(cwd, ['scripts/check-site-links.mjs'], false);
+});
+
+test('website links accept in-site aliases and reject targets outside site', async (t) => {
+  const cwd = await fixture(t);
+  const site = join(cwd, 'site');
+  const pagePath = join(site, 'index.html');
+  const page = await readFile(pagePath, 'utf8');
+  await mkdir(join(cwd, 'repository-only'));
+  await writeFile(join(cwd, 'repository-only', 'marker.txt'), 'Fixture text');
+  await writeFile(join(site, 'assets', 'marker.txt'), 'Fixture text');
+  const linkType = process.platform === 'win32' ? 'junction' : 'dir';
+  await symlink(join(site, 'assets'), join(site, 'inside-alias'), linkType);
+  await symlink(
+    join(cwd, 'repository-only'),
+    join(site, 'outside-alias'),
+    linkType,
+  );
+  await writeFile(
+    pagePath,
+    page.replace(
+      '</main>',
+      '<a href="/inside-alias/marker.txt">Inside</a></main>',
+    ),
+  );
+  run(cwd, ['scripts/check-site-links.mjs']);
+  await writeFile(
+    pagePath,
+    page.replace(
+      '</main>',
+      '<a href="/outside-alias/marker.txt">Outside</a></main>',
+    ),
+  );
+  const result = run(cwd, ['scripts/check-site-links.mjs'], false);
+  assert.match(
+    result.stderr,
+    /Blocked site link target: \/outside-alias\/marker\.txt/,
+  );
 });
 
 test('distribution is exact, repeatable, versioned, source-preserving, and fails closed', async (t) => {

@@ -149,7 +149,14 @@ need a project-specific decision. Markdown parsing belongs to the
 maintained tools. The local `fenced-code-closed` authoring rule consumes
 markdownlint's micromark tokens to require explicit fence closure; it neither
 parses Markdown independently nor chooses a closing position automatically.
-Working symbolic links are allowed.
+Working symbolic links to contained targets remain valid. Repository Markdown
+and non-site HTML links resolve within the checkout. The website crawler checks
+targets against the physical `site/` root, including directory indexes. Both
+checks reject ambiguous targets before requesting them. Use ordinary `/`
+separators and encode individual characters within path components.
+These preflights apply to stable checkouts. Canonicalization may inspect
+metadata, and concurrent replacement, hard links, mount aliases, and native
+Windows junction behavior limit the assurance.
 
 The Markdown hook passes selected paths through `tools/markdownlint-files.cjs`
 using CLI2's literal-file marker, without shell or glob expansion. Repository
@@ -197,7 +204,7 @@ The Markdown hook and its tests share the root-locked Markdownlint CLI; no
 separate pre-commit Node environment is installed.
 
 Dependabot proposes GitHub Actions, Python requirements, and npm dependency
-updates monthly. Hook revisions remain covered by `pre-commit autoupdate`.
+updates weekly. Hook revisions remain covered by `pre-commit autoupdate`.
 Actions are pinned by commit as well; review version inputs when updating them.
 
 The durable link regression contract and test controls are documented in

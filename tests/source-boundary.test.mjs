@@ -63,6 +63,7 @@ const fixtureInputs = [
   'tests/baseline.test.mjs',
   'tests/fixtures/source-boundary.html',
   'tools/check-links.mjs',
+  'tools/physical-link-target.mjs',
   'tools/requested-file-identity.mjs',
   'tools/markdownlint-files.cjs',
   'tools/link-frontmatter.mjs',

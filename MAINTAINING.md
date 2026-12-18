@@ -12,11 +12,21 @@ Permission to contribute a change does not grant permission to publish a release
 ## Release identifiers
 
 Use versions `MAJOR.MINOR.PATCH` and matching Git tags `vMAJOR.MINOR.PATCH`, with
-non-negative integer components and no leading zeroes. Increment MAJOR for
-incompatible changes to the baseline's documented behavior or requirements,
-MINOR for compatible additions, and PATCH for compatible fixes or clarifications.
-Choose the version by reviewing the changes since the previous release and
-their impact on consuming repositories.
+non-negative integer components and no leading zeroes. Review the changes since
+the previous release and their impact on consuming repositories when choosing
+the version.
+
+Before 1.0, increment MINOR for incompatible changes or compatible additions,
+and PATCH for compatible fixes or clarifications. Promote to `v1.0.0` through a
+deliberate decision that HTML Skeleton is ready to establish a stable consumer
+contract.
+
+After 1.0, increment MAJOR for incompatible changes to the baseline's documented
+behavior or requirements, MINOR for compatible additions, and PATCH for compatible
+fixes or clarifications.
+
+Explicitly document consumer incompatibilities and the migration steps they
+require in the release notes.
 
 Use the complete Git tag as the GitHub Release title, for example `v1.2.1`.
 This is HTML Skeleton's release display convention; Semantic Versioning governs
@@ -29,10 +39,9 @@ refer to the corresponding tag. Once published, release tags are immutable:
 do not move, replace, or delete them. Corrections requiring a different commit
 need a new version and tag.
 
-Incompatible changes may occur before 1.0. Document consumer impact in release
-notes. The repository has no automatic
-release-publishing workflow; maintainers publish through the authorized process
-below. `npm run build:distribution` builds local artifacts only.
+The repository has no automatic release-publishing workflow. Maintainers publish
+through the authorized process below. `npm run build:distribution` builds local
+artifacts only.
 
 ## Prepare the release
 

@@ -10,7 +10,14 @@ const site = await realpath(
 );
 const entries = [];
 for await (const entry of glob(['**/*.html', '**/*.css'], { cwd: site })) {
-  await validatePhysicalTarget(site, join(site, entry));
+  try {
+    await validatePhysicalTarget(site, join(site, entry));
+  } catch (error) {
+    throw new Error(
+      `Blocked site link seed: ${JSON.stringify(entry)}. ${error.message}`,
+      { cause: error },
+    );
+  }
   entries.push(entry);
 }
 

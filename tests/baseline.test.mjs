@@ -40,6 +40,9 @@ function expectedDirectories(cwd) {
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const node = process.execPath;
+const containmentObserver = fileURLToPath(
+  new URL('./link-validation/containment-observer.mjs', import.meta.url),
+);
 function run(cwd, args, success = true, env = process.env) {
   const result = spawnSync(node, args, { cwd, env, encoding: 'utf8' });
   assert.equal(result.error, undefined);
@@ -202,6 +205,126 @@ test('website links accept in-site aliases and reject targets outside site', asy
     result.stderr,
     /Blocked site link target: \/outside-alias\/marker\.txt/,
   );
+});
+
+function observedSiteCheck(cwd, success) {
+  const log = join(cwd, 'site-observer.jsonl');
+  const result = run(
+    cwd,
+    ['--import', containmentObserver, 'scripts/check-site-links.mjs'],
+    success,
+    {
+      ...process.env,
+      LINK_OBSERVE_PARENT: cwd,
+      LINK_OBSERVE_ROOT: join(cwd, 'site'),
+      LINK_OBSERVE_LOG: log,
+    },
+  );
+  return { result, log };
+}
+
+async function siteEvents(log) {
+  // The fixture copies only the actual checker and its two imported helpers
+  // outside site/. Account for their module loads, not served content.
+  const checkerModules = new Set([
+    'scripts/check-site-links.mjs',
+    'tools/requested-file-identity.mjs',
+    'tools/physical-link-target.mjs',
+  ]);
+  const text = await readFile(log, 'utf8');
+  await rm(log);
+  const events = text
+    .trim()
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+  const outsideReads = events.filter(
+    (event) =>
+      event.kind === 'fs' && ['content', 'open'].includes(event.access),
+  );
+  const repoPath = (event) => event.relFromParent.replaceAll('\\', '/');
+  assert.ok(
+    outsideReads.some(
+      (event) => repoPath(event) === 'scripts/check-site-links.mjs',
+    ),
+  );
+  assert.deepEqual(
+    outsideReads.filter((event) => !checkerModules.has(repoPath(event))),
+    [],
+  );
+  return events
+    .filter((event) => event.kind === 'http')
+    .map((event) => event.url);
+}
+
+test('website links check implicit indexes and redirects at the site root', async (t) => {
+  const cwd = await fixture(t);
+  const site = join(cwd, 'site');
+  // A dot directory is excluded from startup seeds. Its index is only
+  // exercised by the linked directory and its slashless redirect.
+  const directory = join(site, '.linked');
+  await mkdir(directory);
+  const indexFile = join(directory, 'index.html');
+  const marker = '<h1 id="marker">Synthetic index</h1>\n';
+  await writeFile(indexFile, marker);
+  const page = join(site, 'index.html');
+  for (const destination of ['/.linked/', '/.linked']) {
+    await writeFile(page, `<a href="${destination}#marker">Index</a>\n`);
+    const accepted = observedSiteCheck(cwd, true);
+    assert.ok((await siteEvents(accepted.log)).includes('/.linked/'));
+  }
+
+  const adjacent = join(cwd, 'outside.html');
+  await writeFile(adjacent, marker);
+  await rm(indexFile);
+  await symlink(adjacent, indexFile, 'file');
+  for (const destination of ['/.linked/', '/.linked']) {
+    await writeFile(page, `<a href="${destination}#marker">Index</a>\n`);
+    const rejected = observedSiteCheck(cwd, false);
+    assert.match(
+      rejected.result.stderr,
+      /Blocked site link target: \/\.linked\/(?:#marker)?$/m,
+    );
+    const requests = await siteEvents(rejected.log);
+    assert.ok(!requests.includes('/.linked/'));
+    assert.equal(requests.includes('/.linked'), !destination.endsWith('/'));
+  }
+  assert.equal(await readFile(adjacent, 'utf8'), marker);
+});
+
+test('website link preflight rejects a missing target below an outside ancestor', async (t) => {
+  const cwd = await fixture(t);
+  const site = join(cwd, 'site');
+  const adjacent = join(cwd, 'adjacent');
+  await mkdir(adjacent);
+  await symlink(adjacent, join(site, 'external-directory'), 'junction');
+  await writeFile(
+    join(site, 'index.html'),
+    '<a href="/external-directory/missing.txt">Missing target</a>\n',
+  );
+  const rejected = observedSiteCheck(cwd, false);
+  assert.match(
+    rejected.result.stderr,
+    /Blocked site link target: \/external-directory\/missing\.txt/,
+  );
+  assert.ok(
+    !(await siteEvents(rejected.log)).includes(
+      '/external-directory/missing.txt',
+    ),
+  );
+});
+
+test('website seeds reject outside-resolving explicit entries before serving', async (t) => {
+  const cwd = await fixture(t);
+  const adjacent = join(cwd, 'outside.css');
+  await writeFile(adjacent, '/* Synthetic stylesheet */\n');
+  await symlink(adjacent, join(cwd, 'site/assets/css/unlinked.css'), 'file');
+  const rejected = observedSiteCheck(cwd, false);
+  assert.match(
+    rejected.result.stderr,
+    /Blocked site link seed: "assets[\\/]+css[\\/]+unlinked\.css"/,
+  );
+  assert.deepEqual(await siteEvents(rejected.log), []);
 });
 
 test('distribution is exact, repeatable, versioned, source-preserving, and fails closed', async (t) => {

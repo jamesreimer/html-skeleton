@@ -23,7 +23,7 @@
 ### Fixed
 
 - Validate CSS references consistently from every stylesheet, including stylesheets linked only from secondary pages ([`734a354`](https://github.com/jamesreimer/html-skeleton/commit/734a354b923f28dda52abe1c88074dcfcd21d5c8), [#14](https://github.com/jamesreimer/html-skeleton/pull/14)).
-- Resolve supported repository-tooling advisories through the Undici, fast-uri, ESLint, glob, minimatch, and Markdownlint dependency updates. Keep the outstanding Linkinator-path and KaTeX advisories tracked under [#25](https://github.com/jamesreimer/html-skeleton/issues/25) ([#27](https://github.com/jamesreimer/html-skeleton/pull/27), [#28](https://github.com/jamesreimer/html-skeleton/pull/28), [#45](https://github.com/jamesreimer/html-skeleton/pull/45), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
+- Apply supported security fixes in repository validation tooling, including Undici and fast-uri updates. Keep the outstanding Linkinator-path and KaTeX advisories tracked under [#25](https://github.com/jamesreimer/html-skeleton/issues/25) ([#27](https://github.com/jamesreimer/html-skeleton/pull/27), [#28](https://github.com/jamesreimer/html-skeleton/pull/28), [#45](https://github.com/jamesreimer/html-skeleton/pull/45), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
 
 ## [0.1.0] - 2026-09-24
 

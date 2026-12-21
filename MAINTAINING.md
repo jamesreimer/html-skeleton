@@ -5,8 +5,8 @@ Canonical website inputs live under `site/`; generated artifacts stay in
 root-level, Git-ignored `dist/`. The curated archive contains website files
 directly inside its versioned wrapper, without an additional `site/` directory.
 Ordinary changes follow [CONTRIBUTING.md](CONTRIBUTING.md). The project version
-in `package.json` is authoritative; update it and its lock
-file through the contribution workflow before preparing a release.
+in `package.json` is authoritative. Update it and its lockfile through the
+contribution workflow before finalizing the release section.
 Permission to contribute a change does not grant permission to publish a release.
 
 ## Release identifiers
@@ -47,29 +47,43 @@ artifacts only.
 
 1. Fetch the current default branch (`main`) and tags from `origin`. Confirm
    that `origin` is `jamesreimer/html-skeleton` and the working tree is clean.
-2. Prepare the release section through the ordinary reviewed PR workflow. Establish
-   the intended version, release scope, and intended UTC publication date. The
-   version must agree with authoritative `package.json` and corresponding lock
-   state under the version procedure above, and be unused in local/remote tags
-   and [GitHub Releases](https://github.com/jamesreimer/html-skeleton/releases).
-   Account for every change since the previous release against
+2. Choose an unused version under the release rules above. Check local and
+   remote tags and [GitHub Releases](https://github.com/jamesreimer/html-skeleton/releases),
+   including drafts. Define the release scope and account for every change since
+   the previous release against
    [retained PR summaries](CONTRIBUTING.md#changelog), including earlier summaries;
    ensure every notable change is represented and resolve missing or unclear
    interpretation using authors and retained evidence.
 
-   The section may accompany a release-bearing change in the same PR when all
-   three release facts are established. Complete whole-release-delta accounting
-   before merge. Earlier canonical changes may cite their commits; the current
-   change cites its PR because protected `main` permits squash only and its
-   canonical commit does not yet exist. Follow the final
-   [durable-reference rules](CONTRIBUTING.md#changelog); these links do not replace
-   exact candidate or publication identity checks.
+   Changelog entries and release notes may be drafted before the date is chosen.
+   Keep any such drafts undated in PR descriptions or external preparation
+   records. Use retained summaries and detailed Git, PR, and issue evidence to
+   cover consumer impact and migration requirements. Complete substantive review
+   and preliminary qualification using applicable PR checks and other available
+   validation evidence before selecting the date.
 
-   Use a separate reviewed changelog-preparation PR when version, scope, or
-   intended UTC publication date is unknown, when the substantive change already
-   merged without the section, or when correction is needed after merge. Establish
-   missing facts before preparing that section. Aggregation alone does not
-   require a separate PR. A prepared section does not authorize publication.
+   The section may accompany a release-bearing change if it can be finalized and
+   reviewed in the same PR before merge. Complete whole-release-delta accounting
+   in that PR. Earlier canonical changes may cite their commits. The current
+   change cites its PR because protected `main` permits squash only. Follow the
+   [durable-reference rules](CONTRIBUTING.md#changelog) and verify exact candidate
+   and publication identities separately.
+
+   Use a separate reviewed changelog-preparation PR if the substantive PR will
+   merge or has already merged without the release section, or if correction is
+   needed after merge. Either path can prepare several changes together and keep
+   the date unset until finalization.
+
+3. Select the intended UTC publication date immediately before finalizing the
+   section in `CHANGELOG.md`. Use the earliest feasible date unless intentional
+   scheduling calls for a later date. Consider expected publication authorization
+   and owner availability, with time for protected merge, exact canonical
+   qualification including the ZIP, and authorized publication and verification.
+   For a deliberately scheduled release, finalize as close to publication as
+   practicable while allowing time for those steps. The chosen version must
+   agree with `package.json` and the corresponding lockfile version. Finalize
+   and review the dated section through the ordinary PR workflow before
+   selecting the final candidate. A prepared section does not authorize publication.
 
    Follow [Common Changelog](https://common-changelog.org/): release headings use
    the version without `v`, a GitHub Release link, and `YYYY-MM-DD`. The date is
@@ -80,20 +94,24 @@ artifacts only.
 
    Before merge, correct version, date, scope, and entries in that same PR with
    proportionate re-review. This includes crossing UTC midnight when the intended
-   publication day changes. After merge but before tagging, correct through
-   reviewed work and qualify the resulting canonical merged state before tagging.
+   publication day changes. After merge and before pushing the tag, stop if the
+   date is no longer feasible or the section needs another correction. Correct
+   it through a reviewed PR and qualify the resulting canonical merged state
+   before tagging. If a local tag already exists for the superseded commit,
+   verify it is absent from the remote before replacing it.
    After publication, preserve the published tag and tree and use a reviewed
    successor correction; any successor release requires its own authorization.
    A pushed tag with incomplete GitHub Release publication is partial publication:
    stop and inspect under the publication procedure below, not the pre-tag path.
-3. Select the intended release commit from reviewed, merged work on `main`.
+4. Select the intended release commit from reviewed, merged work on `main`.
    Record its full commit SHA and check it out for validation. Review the changes
    since the previous release, including documentation, dependency updates, and
    effects on consumers. Verify the changelog covers the notable whole-release
    delta and agrees with the authoritative version, scope, and intended UTC date.
    Verify other deliberately selected historical artifacts are current for this
    candidate. Confirm repository CI passes for this commit.
-4. Follow the [setup instructions](README.md#run-checks), then run:
+5. Follow the [setup instructions](README.md#run-checks), then run on the exact
+   merged commit:
 
    ```sh
    npm run validate
@@ -104,11 +122,13 @@ artifacts only.
    Require passing checks and a clean working tree. If checks fix files or a
    defect needs correction, submit the change through the contribution workflow
    and select and validate the resulting merged commit before proceeding.
-5. Recheck the unused version recorded in `package.json`; require the tag to be `v`
+6. Recheck the unused version recorded in `package.json`. Require the tag to be `v`
    followed by that exact version. Inspect the generated ZIP against the explicit
    payload rule and tests. Check both local and remote tags and existing
-   [GitHub Releases](https://github.com/jamesreimer/html-skeleton/releases).
-   Prepare release notes from the changelog and detailed Git/PR/issue evidence,
+   [GitHub Releases](https://github.com/jamesreimer/html-skeleton/releases),
+   including drafts. If the intended UTC date is no longer feasible, stop and
+   follow the reviewed correction procedure in step 3 before tagging. Finalize
+   release notes from the qualified changelog and detailed Git, PR, and issue evidence,
    keeping notable changes consistent and adding release-specific consumer impact
    and adoption steps. Keep the notes outside the checkout so it remains clean.
 
@@ -150,7 +170,11 @@ commit. Resolving a tag to a commit alone does not prove that it is annotated.
 ## Publish and verify
 
 With release publication authorization, push only the verified tag, without
-force, and publish its corresponding GitHub Release:
+force, on the UTC date in the changelog heading. Immediately before pushing,
+confirm that the date matches and that sufficient time remains to publish and
+verify the Release and its curated ZIP. Wait if the scheduled UTC date is still
+ahead. If the window is no longer feasible, stop and follow the reviewed
+correction procedure in step 3 before pushing.
 
 ```sh
 git push origin "refs/tags/$tag"
@@ -175,6 +199,15 @@ match the local tag object and the remote peeled (`^{}`) SHA to match
 the peeled entry required for an annotated tag. Any failure stops publication;
 investigate without overwriting a published tag.
 
+Immediately before creating the GitHub Release, confirm that the current UTC
+date matches the changelog heading. If the dates differ after the push, stop,
+inspect the remote tag and Release state, and preserve the pushed tag. To
+complete a still-unpublished Release on a different UTC date, obtain explicit
+recovery authorization for that date. Reverify the same remote tag object and
+target, confirm the Release is still unpublished, and check the current UTC date
+against that authorization before completing publication. After publication,
+record the actual date and use the reviewed successor correction process below.
+
 ```sh
 gh release create "$tag" --repo jamesreimer/html-skeleton --verify-tag \
   --title "$tag" --notes-file "$notes_file" "dist/html-skeleton-$tag.zip"
@@ -191,8 +224,9 @@ are correct, and its page, source archives, and curated distribution asset are
 available. Download the attached ZIP and compare its SHA-256 with the locally
 validated artifact. GitHub source archives do not replace the curated ZIP. Recheck the remote
 tag object and peeled commit against the same expected SHAs. If publication
-fails after the tag push, inspect the remote tag and release state before
-retrying; preserve the published tag.
+fails after the tag push, inspect the remote tag and Release state before
+retrying. Preserve the pushed tag and follow the recovery procedure above if
+the date changes.
 
 Verify that the UTC calendar date of the actual release `publishedAt` matches the
 changelog heading. If it differs, record the discrepancy and correct through a

@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.2.0] - 2026-12-21
+
+### Changed
+
+- **Breaking:** Require Node.js `>=24.22.1 <25`, Python 3.12 or later, and pre-commit 4.7.0 for repository development. Refresh the local tooling environment and resolve stricter JavaScript diagnostics ([`65108bd`](https://github.com/jamesreimer/html-skeleton/commit/65108bd236302e6a288c73af605b7d72353b6048), [#27](https://github.com/jamesreimer/html-skeleton/pull/27), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
+- **Breaking:** Keep indexed website HTML, CSS, and manifests under `site/` with lowercase `.html`, `.css`, and `.webmanifest` extensions. Rename `.htm` and mixed-case extensions and stage the moves ([#12](https://github.com/jamesreimer/html-skeleton/pull/12), [`a71d365`](https://github.com/jamesreimer/html-skeleton/commit/a71d36507f63f8a08d5d0032d11ab434f8fba467), [#19](https://github.com/jamesreimer/html-skeleton/pull/19)).
+- **Breaking:** Enforce lexical and physical link-target containment at the checkout and site roots. Move outside-resolving targets inside the applicable root or validate them separately ([`9889198`](https://github.com/jamesreimer/html-skeleton/commit/9889198b29e8f3d7337a2269ebbb9b4b517eeadd), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
+- Drive distribution and its tests from one payload declaration. Allow consumers to remove optional website files and empty asset directories with their references ([`13717b7`](https://github.com/jamesreimer/html-skeleton/commit/13717b7aea11124d10bf0530ee76f8d26c72dd4f), [#17](https://github.com/jamesreimer/html-skeleton/pull/17)).
+- Update repository HTML validation to HTML Validate 11.17.0 and unify Markdown authoring on the root-locked tooling. The release uses Marked 18.4.1 and Prettier 3.10.2 ([#20](https://github.com/jamesreimer/html-skeleton/pull/20), [#27](https://github.com/jamesreimer/html-skeleton/pull/27), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
+- Run scoped Dependabot checks weekly and keep security and major updates separate ([`47dace5`](https://github.com/jamesreimer/html-skeleton/commit/47dace54dbca6c147745ee1a8f5651ca73810d85), [#39](https://github.com/jamesreimer/html-skeleton/pull/39)).
+- Define the pre-1.0 versioning policy and select the earliest feasible UTC date at changelog finalization, with explicit recovery authorization if publication must finish on a different UTC day after the tag is pushed ([#47](https://github.com/jamesreimer/html-skeleton/pull/47), [#49](https://github.com/jamesreimer/html-skeleton/pull/49)).
+
+### Added
+
+- Retain Common Changelog history, contribution-time summaries, and curated ZIP release verification. Reset inherited history when starting an independently versioned consumer ([`c93e8ec`](https://github.com/jamesreimer/html-skeleton/commit/c93e8ec6ce7c50743bc3a359a37c1d400b63b1c7), [#24](https://github.com/jamesreimer/html-skeleton/pull/24)).
+
+### Removed
+
+- Remove unused Ruff and TOML validation machinery while retaining Python for the repository runner and preview ([`65108bd`](https://github.com/jamesreimer/html-skeleton/commit/65108bd236302e6a288c73af605b7d72353b6048), [#27](https://github.com/jamesreimer/html-skeleton/pull/27)).
+
+### Fixed
+
+- Validate CSS references consistently from every stylesheet, including stylesheets linked only from secondary pages ([`734a354`](https://github.com/jamesreimer/html-skeleton/commit/734a354b923f28dda52abe1c88074dcfcd21d5c8), [#14](https://github.com/jamesreimer/html-skeleton/pull/14)).
+- Apply supported security fixes in repository validation tooling, including Undici and fast-uri updates. Keep the outstanding Linkinator-path and KaTeX advisories tracked under [#25](https://github.com/jamesreimer/html-skeleton/issues/25) ([#27](https://github.com/jamesreimer/html-skeleton/pull/27), [#28](https://github.com/jamesreimer/html-skeleton/pull/28), [#45](https://github.com/jamesreimer/html-skeleton/pull/45), [#46](https://github.com/jamesreimer/html-skeleton/pull/46)).
+
 ## [0.1.0] - 2026-09-24
 
 _Retrospective backfill of the first official release from retained release notes, annotated tag, canonical history, and merged PR evidence._
@@ -13,4 +38,5 @@ _Retrospective backfill of the first official release from retained release note
 - Establish `site/` as the directly servable source root, keeping tooling outside it and the curated ZIP free of a `site/` wrapper ([`cebbd7f`](https://github.com/jamesreimer/html-skeleton/commit/cebbd7f36def77f74c1a8bc5bf3334c78308ad30), [#9](https://github.com/jamesreimer/html-skeleton/pull/9))
 - Document authorized release publication and local distribution assembly without implying automatic publication ([`297693e`](https://github.com/jamesreimer/html-skeleton/commit/297693e6c53c317dafe6b049558418d7c0848737), [#11](https://github.com/jamesreimer/html-skeleton/pull/11))
 
+[0.2.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.1.0

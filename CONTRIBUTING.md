@@ -71,10 +71,12 @@ the later squash SHA solely because it becomes available. These references serve
 history and navigation; they do not replace candidate identity, publication
 identity, or release verification.
 
-Retain pending summaries in PR descriptions until actual release facts are known.
-Do not add an `Unreleased` section, invent a future version/date, or assign new
-changes to an already published release. Once a release section is being prepared,
-update it in the same PR as further notable changes included in that release.
+Retain pending summaries in PR descriptions. Keep any changelog or release-note
+drafts prepared before selecting the publication date undated in PR descriptions
+or external preparation records. Do not add an `Unreleased` section, invent a
+version or date, or assign new changes to an already published release. Once the
+dated section has been added, update it in the same PR as further notable changes
+included in that release.
 Maintainers reconcile the whole release delta and earlier retained summaries
 under [release preparation](MAINTAINING.md#prepare-the-release).
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1] - 2026-12-22
+
+_The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
+
+### Changed
+
+- Update the ESLint globals dataset to 17.15.0 ([#50](https://github.com/jamesreimer/html-skeleton/pull/50)).
+
+### Fixed
+
+- Resolve [GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84) in repository validation by refreshing the locked parser dependencies to use `parse5@8.1.1` ([#54](https://github.com/jamesreimer/html-skeleton/pull/54)).
+
 ## [0.2.0] - 2026-12-21
 
 ### Changed
@@ -38,5 +50,6 @@ _Retrospective backfill of the first official release from retained release note
 - Establish `site/` as the directly servable source root, keeping tooling outside it and the curated ZIP free of a `site/` wrapper ([`cebbd7f`](https://github.com/jamesreimer/html-skeleton/commit/cebbd7f36def77f74c1a8bc5bf3334c78308ad30), [#9](https://github.com/jamesreimer/html-skeleton/pull/9))
 - Document authorized release publication and local distribution assembly without implying automatic publication ([`297693e`](https://github.com/jamesreimer/html-skeleton/commit/297693e6c53c317dafe6b049558418d7c0848737), [#11](https://github.com/jamesreimer/html-skeleton/pull/11))
 
+[0.2.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.1.0

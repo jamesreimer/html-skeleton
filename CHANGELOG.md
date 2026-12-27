@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+
+### Changed
+
+- Check materially affected instructions during contribution and applicable review. Verify that the full repository source and curated site-only ZIP supply their promised contents during exact-commit release qualification ([`f6c3607`](https://github.com/jamesreimer/html-skeleton/commit/f6c36079f4eb0d2f36fbd2e5fe94e8ce92200652), [#58](https://github.com/jamesreimer/html-skeleton/pull/58)).
+
+### Fixed
+
+- Document how to make a supported `python3` executable available on PATH for repository validation, including on Windows ([`f6c3607`](https://github.com/jamesreimer/html-skeleton/commit/f6c36079f4eb0d2f36fbd2e5fe94e8ce92200652), [#58](https://github.com/jamesreimer/html-skeleton/pull/58)).
+- Restore the validation, latest release, and license badges and document how to verify their targets when adapting the full template ([`f6c3607`](https://github.com/jamesreimer/html-skeleton/commit/f6c36079f4eb0d2f36fbd2e5fe94e8ce92200652), [#58](https://github.com/jamesreimer/html-skeleton/pull/58)).
+
 ## [0.2.1] - 2026-12-27
 
 _The corrected [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) affected range excludes the unchanged `glob@13.0.7`._
@@ -52,6 +63,7 @@ _Retrospective backfill of the first official release from retained release note
 - Establish `site/` as the directly servable source root, keeping tooling outside it and the curated ZIP free of a `site/` wrapper ([`cebbd7f`](https://github.com/jamesreimer/html-skeleton/commit/cebbd7f36def77f74c1a8bc5bf3334c78308ad30), [#9](https://github.com/jamesreimer/html-skeleton/pull/9))
 - Document authorized release publication and local distribution assembly without implying automatic publication ([`297693e`](https://github.com/jamesreimer/html-skeleton/commit/297693e6c53c317dafe6b049558418d7c0848737), [#11](https://github.com/jamesreimer/html-skeleton/pull/11))
 
+[0.3.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.0
 [0.1.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.1.0

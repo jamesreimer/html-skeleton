@@ -1,5 +1,9 @@
 # HTML Skeleton
 
+[![Repository validation](https://github.com/jamesreimer/html-skeleton/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/jamesreimer/html-skeleton/actions/workflows/validate.yml?query=branch%3Amain)
+[![Latest release](https://img.shields.io/github/v/release/jamesreimer/html-skeleton)](https://github.com/jamesreimer/html-skeleton/releases/latest)
+[![License: CC0](https://img.shields.io/badge/license-CC0-blue)](LICENSE)
+
 HTML Skeleton is a minimal HTML5, plain CSS, and vanilla JavaScript starting point
 for framework-free websites. Serve `site/` directly: no framework,
 application runtime, bundler, or build step is required.
@@ -62,19 +66,34 @@ copies but are not an exhaustive test matrix. Reassess the minimum and CI pin as
 security updates arrive. The browser-native website requires neither Node nor
 a bundler, including when consumed from the ZIP.
 
-From the repository root:
+From the repository root on Linux or macOS, create and activate a virtual
+environment with a supported Python. This example uses Python 3.12:
 
 ```sh
 npm ci --ignore-scripts
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
+. .venv/bin/activate
+python3 --version
+python3 -m pip install -r requirements-dev.txt
 npm run validate
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv` and use
-`.venv\Scripts\python.exe` for setup. Stage intended new files before validation
-so inherited Git-based checks see them. Setup installs pre-commit 4.7.0
-from `requirements-dev.txt`. The launcher prefers the local virtual environment's
+The static-server regression looks up `python3` on PATH independently of the
+pre-commit runner. Verify that `python3 --version` reports 3.12 or later in the
+shell where you run validation. If you use a newer Python, use its interpreter
+when creating the virtual environment.
+
+On Windows, run `npm ci --ignore-scripts`, create the environment with
+`py -3.12 -m venv .venv`, and run
+`.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`. The full
+suite still needs an executable named `python3` on PATH. Use `where.exe python3`
+and `python3 --version` to verify it resolves to Python 3.12 or later before
+running `npm run validate`. The `py` launcher and the venv's `python.exe` do not
+by themselves provide the `python3` command. Hosted validation runs on Ubuntu.
+
+Stage intended new files before validation so inherited Git-based checks see
+them. Setup installs pre-commit 4.7.0 from `requirements-dev.txt`. The launcher
+prefers the local virtual environment's
 runner, falling back to `pre-commit` on PATH without checking an exact version.
 The pre-commit configuration enforces a minimum of 4.7.0; use the pinned version
 for reproducibility. If no runner is available, validation fails with setup guidance.

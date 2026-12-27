@@ -17,7 +17,9 @@ Deliberately adapt project identity: `package.json` name and the corresponding
 lockfile metadata; `prefix` in `scripts/distribution-payload.json` for archive
 names; repository URLs and commands in maintenance/release guidance; the security
 reporting route; ruleset installation target; and authority links in contributor
-and agent guidance. Package name and archive prefix are separate choices. Use a
+and agent guidance. If you retain the README badges, verify that their images
+and links identify your default-branch validation workflow, latest release,
+and tracked license. Package name and archive prefix are separate choices. Use a
 lowercase archive prefix without path separators. Nothing renames these values
 automatically, and the upstream release procedure is not a consumer release target.
 

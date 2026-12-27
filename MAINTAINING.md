@@ -119,6 +119,12 @@ artifacts only.
    git diff --check
    ```
 
+   Verify that affected public guidance and consumer instructions describe the
+   exact merged state being qualified. Check that the full repository source
+   and the curated site-only ZIP supply the contents promised for each path.
+   Recheck claims and distribution contents whose relevant inputs changed or
+   were unverified, and resolve material discrepancies before tagging.
+
    Require passing checks and a clean working tree. If checks fix files or a
    defect needs correction, submit the change through the contribution workflow
    and select and validate the resulting merged commit before proceeding.

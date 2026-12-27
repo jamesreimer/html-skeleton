@@ -16,6 +16,19 @@ Record notable changes through the [changelog workflow](#changelog) while contex
 is fresh. Update other deliberately selected historical artifacts alongside the
 change that creates the historical fact.
 
+When a change could materially affect current usage, setup, validation, security
+handling, or what a consumer receives from the template or the curated ZIP,
+check the affected guidance against the candidate. Update inaccurate
+instructions, examples, and claims in the same change where ownership and
+authority permit. In the PR, record any updates and briefly explain any
+material decision to keep checked guidance as written. For a material update
+owned elsewhere, identify its owner and any interim limits on relying on the
+guidance.
+
+Where review applies, compare material documentation claims with the candidate
+and their authoritative sources. Include relevant unchanged files and verify
+any material rationale for leaving affected guidance as written.
+
 Choose issue relationships per issue's substantive completion boundary. Use a
 closing relationship when merge completes all substantive obligations. Use a
 non-closing reference when material obligations remain after merge, and close

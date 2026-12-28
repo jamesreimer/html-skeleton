@@ -33,7 +33,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "eslint": "10.17.0",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "globals": "17.15.0",
     "html-validate": "11.17.0",
     "markdownlint-cli2": "0.24.2",

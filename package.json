@@ -36,7 +36,7 @@
     "fflate": "0.8.3",
     "globals": "17.15.0",
     "html-validate": "11.17.0",
-    "markdownlint-cli2": "0.24.2",
+    "markdownlint-cli2": "0.25.0",
     "prettier": "3.10.3",
     "stylelint": "17.15.0",
     "stylelint-config-standard": "40.0.0"

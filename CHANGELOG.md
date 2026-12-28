@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.1] - 2026-12-28
+
+### Changed
+
+- Update Marked to 18.4.4 for repository link validation and Prettier to 3.10.3 for formatting checks ([`336e394`](https://github.com/jamesreimer/html-skeleton/commit/336e394fde265a9078513bbdb6af071f61b9fb9d), [#51](https://github.com/jamesreimer/html-skeleton/pull/51), [`f8e6897`](https://github.com/jamesreimer/html-skeleton/commit/f8e6897065c29bea04489967e5165b16b050ebac), [#52](https://github.com/jamesreimer/html-skeleton/pull/52)).
+
+### Fixed
+
+- Resolve [GHSA-2xrw-5p2q-h55j](https://github.com/nodeca/js-yaml/security/advisories/GHSA-2xrw-5p2q-h55j) in Stylelint configuration discovery by updating Cosmiconfig’s locked js-yaml to 4.3.3 ([`05560dd`](https://github.com/jamesreimer/html-skeleton/commit/05560dd1fc5243fccedab62a17d13c36c96cf004), [#60](https://github.com/jamesreimer/html-skeleton/pull/60)).
+
 ## [0.3.0] - 2026-12-27
 
 ### Changed
@@ -63,6 +73,7 @@ _Retrospective backfill of the first official release from retained release note
 - Establish `site/` as the directly servable source root, keeping tooling outside it and the curated ZIP free of a `site/` wrapper ([`cebbd7f`](https://github.com/jamesreimer/html-skeleton/commit/cebbd7f36def77f74c1a8bc5bf3334c78308ad30), [#9](https://github.com/jamesreimer/html-skeleton/pull/9))
 - Document authorized release publication and local distribution assembly without implying automatic publication ([`297693e`](https://github.com/jamesreimer/html-skeleton/commit/297693e6c53c317dafe6b049558418d7c0848737), [#11](https://github.com/jamesreimer/html-skeleton/pull/11))
 
+[0.3.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.3.1
 [0.3.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.1
 [0.2.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.0

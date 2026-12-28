@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-28
+
+### Changed
+
+- **Breaking for copied Dependabot configurations:** Replace `eslint-tooling` with `routine-tooling`, narrow `@eslint/*` to `@eslint/js`, and group eligible Prettier and selected parser version updates. Review open Dependabot proposals during issue triage and before release preparation ([#63](https://github.com/jamesreimer/html-skeleton/pull/63)).
+
 ## [0.3.1] - 2026-12-28
 
 ### Changed
@@ -73,6 +79,7 @@ _Retrospective backfill of the first official release from retained release note
 - Establish `site/` as the directly servable source root, keeping tooling outside it and the curated ZIP free of a `site/` wrapper ([`cebbd7f`](https://github.com/jamesreimer/html-skeleton/commit/cebbd7f36def77f74c1a8bc5bf3334c78308ad30), [#9](https://github.com/jamesreimer/html-skeleton/pull/9))
 - Document authorized release publication and local distribution assembly without implying automatic publication ([`297693e`](https://github.com/jamesreimer/html-skeleton/commit/297693e6c53c317dafe6b049558418d7c0848737), [#11](https://github.com/jamesreimer/html-skeleton/pull/11))
 
+[0.4.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.4.0
 [0.3.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.3.1
 [0.3.0]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.3.0
 [0.2.1]: https://github.com/jamesreimer/html-skeleton/releases/tag/v0.2.1
